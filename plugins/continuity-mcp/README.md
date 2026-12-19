@@ -34,7 +34,7 @@ Continuity is free to use: logging decisions, searching them and session notes a
 - **Runs:** `npx -y -p @continuity/mcp continuity-mcp`, which downloads the package from registry.npmjs.org the first time.
 - **Stores:** decisions and notes in `.continuity/` in your repository; license state in `~/.continuity/` in your home folder.
 - **Sends:**
-  - License checks to `license.getcontinuity.io`, only when a Pro key is activated or checked. The request carries the license key and an instance id, never your code or decisions.
+  - License checks to `license.getcontinuity.io`, only when a Pro key is activated or checked. The request carries the license key, an instance id and the device name, never your code or decisions.
   - Nothing to analytics. The server sends no usage analytics unless a PostHog key is set in its environment, and the command above sets none.
   - Optional: if you turn on the semantic policy check and `OPENAI_API_KEY` is set in the server's environment, the tool call and the matching decisions are sent to `api.openai.com`. It is off by default.
 
