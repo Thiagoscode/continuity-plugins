@@ -18,5 +18,6 @@
     "mcp",
     "adr"
   ],
-  "privacyPolicyUrl": "https://getcontinuity.io/privacy"
+  "privacyPolicyUrl": "https://getcontinuity.io/privacy",
+  "icon": "./.claude-plugin/icon.png"
 }
