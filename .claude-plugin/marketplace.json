@@ -17,7 +17,7 @@
     {
       "name": "continuity-mcp",
       "source": "./plugins/continuity-mcp",
-      "description": "Decision memory for your codebase, as a skill only: pair it with the Continuity MCP server you add yourself (claude mcp add).",
+      "description": "Decision memory as a single skill: Claude keeps the .continuity/ journal in your repository with its own file tools. No server, no setup.",
       "category": "productivity"
     }
   ]

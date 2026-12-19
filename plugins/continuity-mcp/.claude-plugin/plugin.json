@@ -1,8 +1,8 @@
 {
   "name": "continuity-mcp",
   "displayName": "Continuity by Hackerware",
-  "version": "1.0.0",
-  "description": "Decision memory for your codebase: Claude logs, searches and recalls why your code is built the way it is. Works with the Continuity MCP server (@continuity/mcp).",
+  "version": "1.1.0",
+  "description": "Decision memory for your codebase: Claude logs, searches and recalls why your code is built the way it is, in a .continuity/ journal in your repository. No setup and no code: one skill.",
   "author": {
     "name": "Hackerware",
     "url": "https://getcontinuity.io"

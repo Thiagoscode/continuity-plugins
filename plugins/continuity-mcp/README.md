@@ -1,42 +1,35 @@
 # Continuity for Claude Code
 
-Continuity gives Claude a memory of why your code is built the way it is. Claude logs architectural decisions as you work, searches them before it suggests a change, and starts each session with the project's recent decisions and notes. The journal lives in your repository, in `.continuity/`, so it travels with the code and works with other AI tools too.
+Continuity gives Claude a memory of why your code is built the way it is. Claude logs architectural decisions as you work, searches them before it suggests a change, and starts each session with the project's recent decisions and notes. The journal lives in your repository, in `.continuity/`, so it travels with the code and your team can review it like any other file.
 
 ## Install
 
-1. Install this plugin from the Claude plugin directory, or from the Hackerware marketplace:
+Install this plugin from the Claude plugin directory, or from the Hackerware marketplace:
 
-   ```
-   /plugin install continuity-mcp --marketplace Thiagoscode/continuity-plugins
-   ```
+```
+/plugin install continuity-mcp --marketplace Thiagoscode/continuity-plugins
+```
 
-2. Connect the Continuity MCP server once, for every project (requires Node.js 18 or later):
+There is nothing else to set up. The plugin is a single skill: Claude reads and writes the journal with its own file tools.
 
-   ```
-   claude mcp add --scope user continuity -- npx -y -p @continuity/mcp continuity-mcp
-   ```
+## What it does
 
-3. Restart Claude Code, or run `/mcp` to check that `continuity` is connected.
+- **Start of a session:** Claude reads `.continuity/SESSION_NOTES.md` and the most recent decisions.
+- **Before a change:** Claude searches `.continuity/decisions.jsonl` for earlier decisions on the topic, names any conflict and cites the decision.
+- **When you explain a choice:** Claude appends the decision (question, reasoning, tags, time) to the journal and tells you in one line.
+- **End of a session:** Claude updates the session notes with what was done, blockers and next steps.
 
-The plugin itself contains only a skill; it runs no code. The server in step 2 is a separate install that you add and control.
+The folder is created the first time you ask Claude to log a decision or save notes. Commit `.continuity/` to share the memory with your team.
 
-## What it adds
+## Works with the rest of Continuity
 
-- **Skill** `continuity`, which tells Claude when to load context, search, log and save session notes.
-- With the server from step 2: the tools `get_quick_context`, `search_decisions`, `log_decision`, `read_session_notes` and `update_session_notes`, among others.
+The journal format is the one the Continuity VS Code extension, CLI and MCP server use, so decisions logged here appear in them, and decisions logged there appear here. They add features such as ranked search, duplicate detection, commit linking and the decision graph. See https://getcontinuity.io.
 
-## Free and Pro
+## What it runs, stores and sends
 
-Continuity is free to use: logging decisions, searching them and session notes are never blocked. Pro adds features such as code intelligence, reports and the decision graph; plans are at https://app.hackerware.com/pricing. To activate a key, install the CLI (`npm i -g @continuity/cli`) and run `continuity license activate YOUR-KEY`.
-
-## What the server runs, stores and sends
-
-- **Runs:** `npx -y -p @continuity/mcp continuity-mcp`, which downloads the package from registry.npmjs.org the first time.
-- **Stores:** decisions and notes in `.continuity/` in your repository; license state in `~/.continuity/` in your home folder.
-- **Sends:**
-  - License checks to `license.getcontinuity.io`, only when a Pro key is activated or checked. The request carries the license key, an instance id and the device name, never your code or decisions.
-  - Nothing to analytics. The server sends no usage analytics unless a PostHog key is set in its environment, and the command above sets none.
-  - Optional: if you turn on the semantic policy check and `OPENAI_API_KEY` is set in the server's environment, the tool call and the matching decisions are sent to `api.openai.com`. It is off by default.
+- **Runs:** no code. The plugin contains one skill and no hooks, commands, agents or servers.
+- **Stores:** decisions and session notes in `.continuity/` in your repository, written by Claude when you work in it.
+- **Sends:** nothing. The plugin makes no network calls.
 
 Privacy policy: https://getcontinuity.io/privacy
 
@@ -47,4 +40,4 @@ Privacy policy: https://getcontinuity.io/privacy
 
 ## License
 
-Proprietary software of Hackerware, licensed under the Continuity Software License Terms (https://getcontinuity.io/terms); see LICENSE. This covers the plugin files and the `@continuity/mcp` server.
+Proprietary software of Hackerware, licensed under the Continuity Software License Terms (https://getcontinuity.io/terms); see LICENSE.
