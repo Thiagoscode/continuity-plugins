@@ -2,10 +2,6 @@
 
 Continuity gives Claude a memory of why your code is built the way it is. Claude logs architectural decisions as you work, searches them before it suggests a change, and starts each session with the project's recent decisions and notes. The journal lives in your repository, in `.continuity/`, so it travels with the code and your team can review it like any other file.
 
-## Getting started
-
-Add the plugin from the Claude plugin directory. There is nothing else to set up: the plugin is a single skill, and Claude reads and writes the journal with its own file tools.
-
 ## What it does
 
 - **Start of a session:** Claude reads `.continuity/SESSION_NOTES.md` and the most recent decisions.
@@ -13,11 +9,11 @@ Add the plugin from the Claude plugin directory. There is nothing else to set up
 - **When you explain a choice:** Claude appends the decision (question, reasoning, tags, time) to the journal and tells you in one line.
 - **End of a session:** Claude updates the session notes with what was done, blockers and next steps.
 
-The folder is created the first time you ask Claude to log a decision or save notes. Commit `.continuity/` to share the memory with your team.
+Claude creates the folder the first time you ask it to log a decision or save notes. Keep `.continuity/` in version control to share the memory with your team.
 
-## Works with the rest of Continuity
+## Same journal as the other Continuity tools
 
-The journal format is the one the Continuity VS Code extension, CLI and MCP server use, so decisions logged here appear in them, and decisions logged there appear here. They add features such as ranked search, duplicate detection, commit linking and the decision graph. See https://getcontinuity.io.
+The journal uses the same format as the other Continuity tools, so a team can mix them: decisions logged in one show up in the others.
 
 ## What it runs, stores and sends
 
