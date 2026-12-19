@@ -13,6 +13,12 @@
       "source": "./plugins/continuity",
       "description": "Decision memory for your codebase: Claude logs, searches and recalls why your code is built the way it is.",
       "category": "productivity"
+    },
+    {
+      "name": "continuity-mcp",
+      "source": "./plugins/continuity-mcp",
+      "description": "Decision memory for your codebase, as a skill only: pair it with the Continuity MCP server you add yourself (claude mcp add).",
+      "category": "productivity"
     }
   ]
 }
