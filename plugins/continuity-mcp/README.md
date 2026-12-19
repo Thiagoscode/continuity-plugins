@@ -2,15 +2,9 @@
 
 Continuity gives Claude a memory of why your code is built the way it is. Claude logs architectural decisions as you work, searches them before it suggests a change, and starts each session with the project's recent decisions and notes. The journal lives in your repository, in `.continuity/`, so it travels with the code and your team can review it like any other file.
 
-## Install
+## Getting started
 
-Install this plugin from the Claude plugin directory, or from the Hackerware marketplace:
-
-```
-/plugin install continuity-mcp --marketplace Thiagoscode/continuity-plugins
-```
-
-There is nothing else to set up. The plugin is a single skill: Claude reads and writes the journal with its own file tools.
+Add the plugin from the Claude plugin directory. There is nothing else to set up: the plugin is a single skill, and Claude reads and writes the journal with its own file tools.
 
 ## What it does
 
@@ -27,7 +21,7 @@ The journal format is the one the Continuity VS Code extension, CLI and MCP serv
 
 ## What it runs, stores and sends
 
-- **Runs:** no code. The plugin contains one skill and no hooks, commands, agents or servers.
+- **Runs:** no code. The plugin is one skill and nothing else.
 - **Stores:** decisions and session notes in `.continuity/` in your repository, written by Claude when you work in it.
 - **Sends:** nothing. The plugin makes no network calls.
 

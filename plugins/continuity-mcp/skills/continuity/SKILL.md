@@ -44,20 +44,11 @@ After a deliberate change, or when the user explains why something was chosen, s
 Rules for the line:
 
 - It must be valid JSON on a single line. Escape quotes, backslashes and newlines inside strings.
-- `id`: a new random UUID, for example from `uuidgen` (lowercase it). Never reuse an existing id.
+- `id`: a new random UUID in lowercase. Never reuse an existing id.
 - `question` and `answer` are strings. `tags` is a list of a few short lowercase strings.
 - `timestamp` and `ts`: the current time, such as `2026-12-19T16:38:08.775Z`.
 - Keep `status`, `priority`, `metadata` and `rev` exactly as shown.
-- Append the line at the end of the file, starting on a new line. Do not rewrite the file. In a shell, a quoted heredoc avoids escaping problems:
-
-  ```sh
-  cat >> .continuity/decisions.jsonl <<'EOF'
-
-  {"id":"…","question":"…", …}
-  EOF
-  ```
-
-  The empty line before the record guards against a file whose last line has no newline. Readers skip empty lines.
+- Add the line at the end of the file without changing the lines already there. Make sure it starts on a line of its own: if the file does not end with a line break, add one before the record. Readers skip empty lines.
 
 Do not put secrets, credentials or personal data beyond what the user wrote into a decision. Tell the user in one line that you logged it.
 
