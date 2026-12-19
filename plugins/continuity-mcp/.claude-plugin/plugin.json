@@ -19,5 +19,8 @@
     "adr"
   ],
   "privacyPolicyUrl": "https://getcontinuity.io/privacy",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://getcontinuity.io/docs",
+  "supportUrl": "https://github.com/Thiagoscode/continuity/issues",
+  "termsOfServiceUrl": "https://getcontinuity.io/terms"
 }

@@ -42,8 +42,9 @@ Privacy policy: https://getcontinuity.io/privacy
 
 ## Support
 
-https://getcontinuity.io
+- Questions and bug reports: https://github.com/Thiagoscode/continuity/issues
+- Website and docs: https://getcontinuity.io/docs
 
 ## License
 
-Proprietary software of Hackerware, licensed under the Continuity Software License Terms: https://getcontinuity.io/terms. See LICENSE. This covers the plugin files and the `@continuity/mcp` server.
+Proprietary software of Hackerware, licensed under the Continuity Software License Terms (https://getcontinuity.io/terms); see LICENSE. This covers the plugin files and the `@continuity/mcp` server.
