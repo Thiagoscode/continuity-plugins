@@ -5,7 +5,7 @@
       "args": [
         "-y",
         "-p",
-        "@continuity/mcp@3.0.124",
+        "@continuity/mcp@3.0.125",
         "continuity-mcp"
       ],
       "env": {
