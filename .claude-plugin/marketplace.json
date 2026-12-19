@@ -9,12 +9,6 @@
   },
   "plugins": [
     {
-      "name": "continuity",
-      "source": "./plugins/continuity",
-      "description": "Decision memory for your codebase: Claude logs, searches and recalls why your code is built the way it is.",
-      "category": "productivity"
-    },
-    {
       "name": "continuity-mcp",
       "source": "./plugins/continuity-mcp",
       "description": "Decision memory as a single skill: Claude keeps the .continuity/ journal in your repository with its own file tools. No server, no setup.",
